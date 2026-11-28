@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useConsulta, nombre, fecha } from '../../servicios/consultas';
 import { Aviso, Cargando, Vacio, Paginacion, TarjetaAviso } from '../Compartidos/Interfaz';
 import './Reputacion.css';
+import { Reportar } from '../Historia7/Reportar';
 
 export function Estrellas({ puntaje }) {
   return (
@@ -59,10 +60,12 @@ export function ResumenReputacion({ data }) {
             <span>entregas confirmadas</span>
           </div>
         </div>
-        {data.confiable && <span className="estado estado-entregado">Vendedor/a confiable</span>}
+        {data.confiable && (
+          <span className="estado estado-entregado">Vendedor/a confiable</span>
+        )}
         <p className="muted seccion-pequena">
-          El distintivo requiere más de diez acuerdos cerrados y un promedio de al menos 4.5. Solo
-          cuentan las calificaciones de acuerdos entregados y confirmados por ambas partes.
+          El distintivo requiere más de diez acuerdos cerrados y un promedio de al menos 4.5.
+          Solo cuentan las calificaciones de acuerdos entregados y confirmados por ambas partes.
         </p>
       </section>
     )
@@ -112,6 +115,7 @@ export default function Reputacion() {
                 </p>
               </div>
               {resumen.data.confiable && <EstadoConfiable />}
+              <Reportar usuarioId={u.id} />
             </div>
             <div className="detalle-layout seccion">
               <section>

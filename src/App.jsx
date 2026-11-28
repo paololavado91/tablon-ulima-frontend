@@ -20,6 +20,10 @@ import DetalleAcuerdo from './components/Historia5/DetalleAcuerdo';
 import Calificaciones from './components/Historia6/Calificaciones';
 import Calificar from './components/Historia6/Calificar';
 import Reputacion from './components/Historia6/Reputacion';
+import Reportes, { DetalleReporte } from './components/Historia7/Reportes';
+import Usuarios, { DetalleUsuario } from './components/Historia7/Usuarios';
+import Metricas from './components/Historia7/Metricas';
+import MisReportes from './components/Historia7/Reportar';
 const protegida = (elemento, rol) => <Protegida rol={rol}>{elemento}</Protegida>;
 function Paginas() {
   const { pathname } = useLocation();
@@ -44,6 +48,18 @@ function Paginas() {
         <Route path="/op4" element={<Navigate to="/ayuda" replace />} />
         <Route path="/acceso-denegado" element={<Informacion tipo="denegado" />} />
         <Route path="/verCatalogo" element={<Catalogo />} />
+        <Route path="/reportes" element={protegida(<Reportes />, 'admin')} />
+        <Route
+          path="/reportes/:id"
+          element={protegida(<DetalleReporte key={pathname} />, 'admin')}
+        />
+        <Route path="/usuarios" element={protegida(<Usuarios />, 'admin')} />
+        <Route
+          path="/usuarios/:id"
+          element={protegida(<DetalleUsuario key={pathname} />, 'admin')}
+        />
+        <Route path="/tablero-metricas" element={protegida(<Metricas />, 'admin')} />
+        <Route path="/mis-reportes" element={protegida(<MisReportes />)} />
         <Route path="/aviso/:id" element={<DetalleAviso key={pathname} />} />
         <Route path="/favoritos" element={protegida(<Catalogo key="favoritos" favoritos />)} />
         <Route path="/vendedor/:id" element={<Reputacion key={pathname} />} />
@@ -60,13 +76,19 @@ function Paginas() {
         <Route path="/ofertas" element={protegida(<Ofertas />)} />
         <Route path="/ofertas/:id" element={protegida(<Negociacion key={pathname} />)} />
         <Route path="/acuerdos" element={protegida(<Acuerdos />)} />
-        <Route path="/detalle-acuerdo/:id" element={protegida(<DetalleAcuerdo key={pathname} />)} />
+        <Route
+          path="/detalle-acuerdo/:id"
+          element={protegida(<DetalleAcuerdo key={pathname} />)}
+        />
         <Route
           path="/coordinar-encuentro/:id"
           element={protegida(<DetalleAcuerdo key={pathname} coordinar />)}
         />
         <Route path="/calificaciones" element={protegida(<Calificaciones />)} />
-        <Route path="/historia6/calificar/:id" element={protegida(<Calificar key={pathname} />)} />
+        <Route
+          path="/historia6/calificar/:id"
+          element={protegida(<Calificar key={pathname} />)}
+        />
         <Route path="/historia6/perfil/:id" element={<Reputacion key={pathname} />} />
         <Route path="*" element={<Informacion tipo="404" />} />
       </Routes>

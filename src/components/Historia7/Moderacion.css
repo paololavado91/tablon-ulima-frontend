@@ -1,0 +1,51 @@
+.h7 .tabla-responsive {
+  margin-top: 18px;
+}
+.h7 .h7-evento {
+  padding: 14px 0;
+  border-bottom: 1px solid #e8dfd8;
+}
+.h7 .h7-evento:last-child {
+  border-bottom: 0;
+}
+.h7 .h7-evento p {
+  margin-top: 6px;
+}
+.h7-producto {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin: 18px 0;
+}
+.h7-producto img,
+.h7-producto .sin-foto {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.h7-barra {
+  display: grid;
+  grid-template-columns: 120px 1fr 36px;
+  gap: 10px;
+  align-items: center;
+  margin: 20px 0;
+}
+.h7-barra progress {
+  width: 100%;
+  accent-color: #c1562e;
+}
+.h7-metricas {
+  margin: 24px 0 16px;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .h7-producto {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .h7-barra {
+    grid-template-columns: 100px 1fr 28px;
+    font-size: 13px;
+  }
+}

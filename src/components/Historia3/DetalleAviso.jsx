@@ -4,6 +4,7 @@ import { useSesion } from '../../context/SesionContext';
 import { useConsulta, moneda, nombre, fecha } from '../../servicios/consultas';
 import { api } from '../../servicios/api';
 import { Aviso, Cargando, Imagen, Estado, Campo, Modal } from '../Compartidos/Interfaz';
+import { Reportar, RetirarAviso } from '../Historia7/Reportar';
 export default function DetalleAviso() {
   const { id } = useParams();
   const { usuario } = useSesion();
@@ -33,7 +34,9 @@ export default function DetalleAviso() {
     setError('');
     setOcupado(true);
     try {
-      await api(`/favoritos/${id}`, { method: consulta.data.esFavorito ? 'DELETE' : 'PUT' });
+      await api(`/favoritos/${id}`, {
+        method: consulta.data.esFavorito ? 'DELETE' : 'PUT',
+      });
       setMensaje(consulta.data.esFavorito ? 'Quitado de favoritos.' : 'Guardado en favoritos.');
       setVersion((v) => v + 1);
     } catch (err) {
@@ -98,6 +101,7 @@ export default function DetalleAviso() {
                 <Estado>{a.estado}</Estado>
               </div>
               <h1>{a.titulo}</h1>
+              {a.retiradoEn && <Aviso>Retirado por moderación: {a.motivoRetiro}</Aviso>}
               <p className="precio grande">{moneda(a.precio)}</p>
               <p className="muted">
                 {a.estadoProducto}
@@ -106,7 +110,10 @@ export default function DetalleAviso() {
               <p className="muted">Publicado: {fecha(a.publicadoEn)}</p>
               <div className="separador" />
               {a.aceptaOfertas ? (
-                <p>Acepta ofertas{a.montoMinimo != null && ` desde ${moneda(a.montoMinimo)}`}.</p>
+                <p>
+                  Acepta ofertas
+                  {a.montoMinimo != null && ` desde ${moneda(a.montoMinimo)}`}.
+                </p>
               ) : (
                 <p>Precio fijo: el vendedor no acepta montos inferiores.</p>
               )}
@@ -114,7 +121,7 @@ export default function DetalleAviso() {
                 <Link className="boton" to="/mis-publicaciones">
                   Administrar mi publicación
                 </Link>
-              ) : a.estado === 'Publicado' ? (
+              ) : a.estado === 'Publicado' && !a.retiradoEn ? (
                 a.ofertaActiva ? (
                   <Link className="boton" to={`/ofertas/${a.ofertaActiva.id}`}>
                     Ver mi oferta activa
@@ -162,6 +169,10 @@ export default function DetalleAviso() {
                   : 'Sin calificaciones todavía'}
               </p>
               <Link to={`/vendedor/${a.userId}`}>Ver perfil y publicaciones →</Link>
+              {usuario?.id !== a.userId && !a.retiradoEn && <Reportar listingId={a.id} />}
+              {!a.retiradoEn && (
+                <RetirarAviso id={a.id} actualizado={() => setVersion((v) => v + 1)} />
+              )}
             </section>
           </div>
         )
@@ -199,8 +210,8 @@ export default function DetalleAviso() {
               />
             </Campo>
             <p className="muted">
-              Solo puedes tener una oferta activa por aviso. Las propuestas sin respuesta vencen en
-              siete días.
+              Solo puedes tener una oferta activa por aviso. Las propuestas sin respuesta vencen
+              en siete días.
             </p>
             <div className="acciones">
               <button

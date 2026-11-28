@@ -49,7 +49,10 @@ export default function Acceso({ registro = false }) {
         setDatos({ ...datos, contrasena: '', confirmacion: '' });
       } else {
         ingresar(data, datos.recordarme);
-        navigate(location.state?.desde || '/verCatalogo', { replace: true });
+        navigate(
+          data.usuario.rol === 'admin' ? '/reportes' : location.state?.desde || '/verCatalogo',
+          { replace: true },
+        );
       }
     } catch (err) {
       setError(err.message);
@@ -175,7 +178,9 @@ export default function Acceso({ registro = false }) {
             </button>
             <p>
               {registro ? '¿Ya tienes cuenta?' : '¿Aún no tienes cuenta?'}{' '}
-              <Link to={registro ? '/op5' : '/op6'}>{registro ? 'Ingresar' : 'Crear cuenta'}</Link>
+              <Link to={registro ? '/op5' : '/op6'}>
+                {registro ? 'Ingresar' : 'Crear cuenta'}
+              </Link>
             </p>
           </form>
         )}

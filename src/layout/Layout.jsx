@@ -10,7 +10,10 @@ export default function Layout({ children }) {
   const [menu, setMenu] = useState(false);
   function buscar(e) {
     e.preventDefault();
-    navigate('/verCatalogo' + (busqueda.trim() ? `?q=${encodeURIComponent(busqueda.trim())}` : ''));
+    navigate(
+      (usuario?.rol === 'admin' ? '/usuarios' : '/verCatalogo') +
+        (busqueda.trim() ? `?q=${encodeURIComponent(busqueda.trim())}` : ''),
+    );
   }
   function cerrar() {
     salir();
@@ -32,8 +35,14 @@ export default function Layout({ children }) {
           </div>
           <form className="nav-buscador" onSubmit={buscar}>
             <input
-              aria-label="Buscar en el catálogo"
-              placeholder="Buscar libros, calculadoras, apuntes…"
+              aria-label={
+                usuario?.rol === 'admin' ? 'Buscar usuarios' : 'Buscar en el catálogo'
+              }
+              placeholder={
+                usuario?.rol === 'admin'
+                  ? 'Buscar por nombre o correo…'
+                  : 'Buscar libros, calculadoras, apuntes…'
+              }
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
             />
@@ -44,9 +53,11 @@ export default function Layout({ children }) {
           <div className="nav-derecho">
             {usuario ? (
               <>
-                <Link to="/publicar" className="boton-publicar-aviso">
-                  Publicar aviso
-                </Link>
+                {usuario.rol === 'usuario' && (
+                  <Link to="/publicar" className="boton-publicar-aviso">
+                    Publicar aviso
+                  </Link>
+                )}
                 <span className="rango">
                   {usuario.rol === 'admin' ? 'ADMINISTRADOR' : 'USUARIO'}
                 </span>
@@ -96,6 +107,14 @@ export default function Layout({ children }) {
                 <NavLink to="/ofertas">Ofertas</NavLink>
                 <NavLink to="/acuerdos">Acuerdos</NavLink>
                 <NavLink to="/calificaciones">Calificaciones</NavLink>
+                <NavLink to="/mis-reportes">Mis reportes</NavLink>
+              </>
+            )}
+            {usuario?.rol === 'admin' && (
+              <>
+                <NavLink to="/reportes">Reportes</NavLink>
+                <NavLink to="/usuarios">Usuarios</NavLink>
+                <NavLink to="/tablero-metricas">Tablero de métricas</NavLink>
               </>
             )}
             <NavLink to="/como-funciona">Cómo funciona</NavLink>

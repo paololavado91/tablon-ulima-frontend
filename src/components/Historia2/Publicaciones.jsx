@@ -39,7 +39,9 @@ export default function Publicaciones() {
     try {
       const { accion, aviso, estado } = modal;
       if (accion === 'duplicar') {
-        const data = await api(`/listings/${aviso.id}/duplicados`, { method: 'POST' });
+        const data = await api(`/listings/${aviso.id}/duplicados`, {
+          method: 'POST',
+        });
         navigate(`/mis-publicaciones/${data.id}/editar`);
         return;
       }
@@ -120,6 +122,7 @@ export default function Publicaciones() {
                     <td>{moneda(a.precio)}</td>
                     <td>
                       <Estado>{a.estado}</Estado>
+                      {a.retiradoEn && <p className="peligro">Retirado: {a.motivoRetiro}</p>}
                     </td>
                     <td>
                       <Link to="/ofertas">{a.ofertasRecibidas}</Link>
@@ -127,16 +130,18 @@ export default function Publicaciones() {
                     <td>{fecha(a.createdAt)}</td>
                     <td>
                       <div className="acciones compactas">
-                        {!['Reservado', 'Vendido'].includes(a.estado) && (
+                        {!a.retiradoEn && !['Reservado', 'Vendido'].includes(a.estado) && (
                           <>
                             <Link to={`/mis-publicaciones/${a.id}/editar`}>Editar</Link>
                             <Link to={`/mis-publicaciones/${a.id}/fotos`}>Fotos</Link>
                           </>
                         )}
-                        <button className="enlace" onClick={() => abrir('duplicar', a)}>
-                          Duplicar
-                        </button>
-                        {['Borrador', 'Pausado'].includes(a.estado) && (
+                        {!a.retiradoEn && (
+                          <button className="enlace" onClick={() => abrir('duplicar', a)}>
+                            Duplicar
+                          </button>
+                        )}
+                        {!a.retiradoEn && ['Borrador', 'Pausado'].includes(a.estado) && (
                           <button
                             className="enlace"
                             onClick={() => abrir('estado', a, 'Publicado')}
@@ -145,12 +150,18 @@ export default function Publicaciones() {
                           </button>
                         )}
                         {a.estado === 'Publicado' && (
-                          <button className="enlace" onClick={() => abrir('estado', a, 'Pausado')}>
+                          <button
+                            className="enlace"
+                            onClick={() => abrir('estado', a, 'Pausado')}
+                          >
                             Pausar
                           </button>
                         )}
                         {['Publicado', 'Pausado'].includes(a.estado) && (
-                          <button className="enlace" onClick={() => abrir('estado', a, 'Vendido')}>
+                          <button
+                            className="enlace"
+                            onClick={() => abrir('estado', a, 'Vendido')}
+                          >
                             Marcar vendido
                           </button>
                         )}
@@ -236,7 +247,9 @@ export default function Publicaciones() {
               </button>
               <button
                 className={modal.accion === 'eliminar' ? 'peligro' : ''}
-                disabled={ocupado || (modal.accion === 'eliminar' && confirmacion !== 'ELIMINAR')}
+                disabled={
+                  ocupado || (modal.accion === 'eliminar' && confirmacion !== 'ELIMINAR')
+                }
               >
                 {ocupado ? 'Guardando…' : 'Confirmar'}
               </button>
