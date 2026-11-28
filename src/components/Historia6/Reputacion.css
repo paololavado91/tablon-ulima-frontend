@@ -1,0 +1,48 @@
+.p6-estrellas {
+  display: inline-flex;
+  gap: 3px;
+  font-size: 22px;
+  white-space: nowrap;
+}
+.p6-estrella-llena {
+  color: #c1562e;
+}
+.p6-estrella-vacia {
+  color: #d7c7ba;
+}
+.p6-resumen-fila {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.p6-promedio {
+  font-size: 54px;
+  line-height: 1.1;
+}
+.p6-distribucion {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
+}
+.p6-distribucion > div {
+  display: grid;
+  grid-template-columns: 35px 1fr 24px;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+}
+.p6-distribucion progress {
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  accent-color: #c1562e;
+}
+.p6-distribucion progress::-webkit-progress-bar {
+  background: #f1ede9;
+}
+.p6-distribucion progress::-webkit-progress-value {
+  background: #c1562e;
+}
